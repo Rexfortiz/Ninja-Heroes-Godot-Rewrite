@@ -46,9 +46,19 @@ func setup(village) -> HomeWorld:
 	for i in [0, 3, 7, 10, 15, 16, 19]:
 		CCBLoader.place(_world, CCBLoader.sprite(grass), gw * i + gw / 3.0, gh - 15.0, 0, 0)
 	for i in range(26): CCBLoader.place(_world, CCBLoader.sprite(ground), gw * i, 0, 0, 0)
-	var g := 0
+	var ordered: Array[Dictionary] = []
 	for b in GameData.buildings:
 		if int(b.get("show", 1)) != 1 or GameData.ui("ibuilding", str(b.get("icon", ""))) == null: continue
+		ordered.append(b)
+	ordered.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var la: int = int(str(a.get("upLevel", "1")).split("|")[0])
+		var lb: int = int(str(b.get("upLevel", "1")).split("|")[0])
+		if la != lb:
+			return la < lb
+		return int(a.get("id", 0)) < int(b.get("id", 0))
+	)
+	var g := 0
+	for b in ordered:
 		_add_building(b, 180.0 + g * SPACING); g += 1
 	_max = maxf(0.0, SPACING * (g - 1) + 360.0 - W + 250.0)
 	_heroes_layer = Node2D.new(); _world.add_child(_heroes_layer)
