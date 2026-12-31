@@ -64,11 +64,9 @@ This project rebuilds the classic **Ninja Heroes: New Era (`v2.6.4`)** client di
 - **Free Gold Shop (Free Top-Up)** — claim unlimited free Gold packs and unlock VIP levels & VIP mailbox rewards completely offline with zero microtransactions.
 
 ### Quality-of-Life Improvements
-- **Instant Forge Enhance** — no 1.2s hammer animation lock when spamming Enhance or Enhance 10x.
 - **Inventory Sorting** — 4-mode equipment sorting (Grade, Level, Part, Name) directly inside the Inventory/Warehouse.
 - **Ninja Sorting** — organized ninja roster sorting across Ninja & selection lists.
 - **Saved Scroll Position Across Closed States** — closing and reopening popups or menus (Choose Ninja, Soul Fusion Lab, Gold/VIP Shop, etc.) remembers and resumes your exact previous scroll position instead of resetting to the top, paired with smooth Android touch scrolling.
-- **Persistent Battle Speed** — remembers your selected battle speed across fights until toggled off.
 - **Expanded Store & Stamina** — bulk material packs (`x50`, `x100`, `x1000` including SSS/UR gear box materials and God Refining Stone) with quantity discounts, plus unlimited `500 stamina` refills.
 - **Full Inventory & Weapon Actions** — direct `Equip`, `Enhance`, and `Sell` actions from inventory, overflow-to-mailbox handling, and scrollable reward popups.
 
