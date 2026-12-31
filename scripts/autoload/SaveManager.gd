@@ -1407,14 +1407,68 @@ func claw_state(kind: int) -> Dictionary:
 	var num := int(b.get("num", 0)) if kind == 0 else 1
 	return {"num": num, "max": maxi(num, 5) if kind == 0 else 1, "wait": wait, "free": kind < 2 and wait == 0 and num > 0}
 
-## Same rules as the web server's raffle / raffle_new. kind 0 basic, 1 advanced, 2 ten, 5 fifty, 50 guaranteed claim. Returns role ids ([] = cannot pay).
+## Authentic gacha tier weights (out of 10,000 = 100.00%, matching Catchninja.json high-tier rates)
+const GACHA_RATES_BASIC := {1: 4500, 2: 3500, 3: 1500, 4: 400, 5: 100}
+const GACHA_RATES_ADV := {3: 4000, 4: 3200, 5: 1640, 6: 900, 7: 200, 8: 60}
+const GACHA_RATES_ADV_GUARANTEE_A := {4: 4000, 5: 4840, 6: 900, 7: 200, 8: 60}
+const GACHA_RATES_SPECIAL := {5: 8840, 6: 900, 7: 200, 8: 60}
+## Progressive UR weight (out of 10,000) by building level 1..10: 0.06% at Lv.1 -> 0.60% at Lv.10 (+0.06%/lv)
+const GACHA_UR_WEIGHT_BY_LV := [6, 12, 18, 24, 30, 36, 42, 48, 54, 60]
+
+func get_ur_rate_weight_for_lv(lv: int) -> int:
+	return int(GACHA_UR_WEIGHT_BY_LV[clampi(lv, 1, 10) - 1])
+
+func get_ur_rate_pct(bid: int, lv_override: int = -1) -> float:
+	var lv: int = lv_override if lv_override > 0 else get_building_lv(bid)
+	return float(get_ur_rate_weight_for_lv(lv)) / 100.0
+
+func get_scaled_gacha_rates(base_rates: Dictionary, bid: int) -> Dictionary:
+	var out: Dictionary = base_rates.duplicate()
+	if not out.has(8):
+		return out
+	var base_ur: int = int(out[8])
+	var ur_w: int = get_ur_rate_weight_for_lv(get_building_lv(bid))
+	var delta: int = base_ur - ur_w
+	out[8] = ur_w
+	var keys: Array = out.keys()
+	keys.sort()
+	var min_k: int = int(keys[0])
+	out[min_k] = int(out[min_k]) + delta
+	return out
+
+func _roll_gacha_tier(weights: Dictionary) -> int:
+	var total: int = 0
+	var keys: Array = weights.keys()
+	keys.sort()
+	for k in keys:
+		total += int(weights[k])
+	if total <= 0:
+		return 1
+	var r: int = randi() % total
+	var acc: int = 0
+	for k in keys:
+		acc += int(weights[k])
+		if r < acc:
+			return int(k)
+	return int(keys[keys.size() - 1])
+
+func _pick_role_of_tier(tier: int) -> int:
+	var pool: Array = GameData.roles.values().filter(func(r): return int(r.get("quality", 1)) == tier and int(r.get("gacha", 1)) == 1)
+	if pool.is_empty():
+		pool = GameData.roles.values().filter(func(r): return int(r.get("quality", 1)) == tier)
+	if pool.is_empty():
+		pool = GameData.roles.values()
+	var pick: Dictionary = pool[randi() % pool.size()]
+	return int(pick.get("id", 17))
+
+## Authentic Catchninja.json / Text.json gacha rules. kind 0 basic, 1 advanced, 2 ten, 5 fifty, 50 guaranteed UR claim. Returns role ids ([] = cannot pay).
 func raffle(special: bool, kind: int, rid := 0) -> Array:
 	var pl := get_player(); var ck := "drawsNewCount" if special else "drawsCount"
-	var by := func(lo: int, hi: int) -> Array: return GameData.roles.values().filter(func(r): return int(r.get("quality", 1)) >= lo and int(r.get("quality", 1)) <= hi)
 	var ids: Array = []
 	if kind == 50:
 		if int(pl.get(ck, 0)) < 50: return []
-		ids = [rid if rid > 0 else int(by.call(6, 8).pick_random()["id"])]; pl[ck] = int(pl[ck]) - 50
+		ids = [rid if (special and rid > 0) else _pick_role_of_tier(8)]
+		pl[ck] = int(pl[ck]) - 50
 	else:
 		var st := claw_state(kind) if not special and kind < 2 else {"free": false}
 		var cur := "silver" if kind == 0 else "gold"; var cost: int = {0: 30000, 1: 298, 2: 2980, 5: 14900}[kind]
@@ -1424,9 +1478,27 @@ func raffle(special: bool, kind: int, rid := 0) -> Array:
 		elif int(pl.get(cur, 0)) < cost: return []
 		else: pl[cur] = int(pl[cur]) - cost
 		var n: int = {2: 10, 5: 50}.get(kind, 1)
-		var pool: Array = by.call(1, 4) if kind == 0 else by.call(5 if special else (3 if kind == 2 else 4), 8)
-		var top: Array = by.call(8 if special else 7, 8)
-		for i in range(n): ids.append(int((top if n > 1 and i % 10 == 0 else pool).pick_random()["id"]))
+		var adv_rates: Dictionary = get_scaled_gacha_rates(GACHA_RATES_ADV, 1)
+		var adv_gua_rates: Dictionary = get_scaled_gacha_rates(GACHA_RATES_ADV_GUARANTEE_A, 1)
+		var sp_rates: Dictionary = get_scaled_gacha_rates(GACHA_RATES_SPECIAL, 17)
+		var got_a_plus: bool = false
+		for i in range(n):
+			var tier: int = 1
+			if kind == 0:
+				tier = _roll_gacha_tier(GACHA_RATES_BASIC)
+			elif special:
+				if kind == 5 and i < 5:
+					tier = 8
+				else:
+					tier = _roll_gacha_tier(sp_rates)
+			else:
+				if kind == 2 and i == 9 and not got_a_plus:
+					tier = _roll_gacha_tier(adv_gua_rates)
+				else:
+					tier = _roll_gacha_tier(adv_rates)
+			if tier >= 4:
+				got_a_plus = true
+			ids.append(_pick_role_of_tier(tier))
 		pl[ck] = int(pl.get(ck, 0)) + n
 	for id in ids: add_hero(id)
 	save()
@@ -1441,8 +1513,7 @@ func roll_special_claw(count: int, mode: String = "special") -> Array:
 			pl["silver"] = int(pl["silver"]) - 30000
 		else:
 			return []
-		var pool_d := GameData.get_roles_by_min_quality(1)
-		var r1 := int(pool_d[randi() % pool_d.size()]["id"])
+		var r1: int = _pick_role_of_tier(_roll_gacha_tier(GACHA_RATES_BASIC))
 		add_hero(r1)
 		return [r1]
 	if mode == "adv":
@@ -1452,8 +1523,7 @@ func roll_special_claw(count: int, mode: String = "special") -> Array:
 			pl["gold"] = int(pl["gold"]) - 298
 		else:
 			return []
-		var pool_c := GameData.get_roles_by_min_quality(2)
-		var r2 := int(pool_c[randi() % pool_c.size()]["id"])
+		var r2: int = _pick_role_of_tier(_roll_gacha_tier(get_scaled_gacha_rates(GACHA_RATES_ADV, 1)))
 		add_hero(r2)
 		state["craneGuarantee"] = int(state.get("craneGuarantee", 0)) + 1
 		save()
@@ -1463,21 +1533,12 @@ func roll_special_claw(count: int, mode: String = "special") -> Array:
 	if int(pl.get("gold", 0)) < cost or get_heros().size() + count > MAX_HEROES:
 		return []
 	pl["gold"] = int(pl["gold"]) - cost
-	var pool_a := GameData.get_roles_by_min_quality(4)
-	var pool_s := GameData.get_roles_by_min_quality(5)
-	var pool_ur := GameData.get_roles_by_min_quality(8)
 	var results: Array = []
 	var guaranteed_ur := 5 if count >= 50 else 0
+	var sp_rates2: Dictionary = get_scaled_gacha_rates(GACHA_RATES_SPECIAL, 17)
 	for i in range(count):
-		var pick: Dictionary
-		if i < guaranteed_ur and not pool_ur.is_empty(): pick = pool_ur[randi() % pool_ur.size()]
-		elif i == guaranteed_ur and not pool_s.is_empty(): pick = pool_s[randi() % pool_s.size()]
-		else:
-			var roll := randf()
-			if roll < 0.08 and not pool_ur.is_empty(): pick = pool_ur[randi() % pool_ur.size()]
-			elif roll < 0.28 and not pool_s.is_empty(): pick = pool_s[randi() % pool_s.size()]
-			else: pick = pool_a[randi() % pool_a.size()]
-		var rid := int(pick.get("id", 17))
+		var tier: int = 8 if i < guaranteed_ur else _roll_gacha_tier(sp_rates2)
+		var rid: int = _pick_role_of_tier(tier)
 		add_hero(rid)
 		results.append(rid)
 	state["craneGuarantee"] = int(state.get("craneGuarantee", 0)) + count
@@ -2029,12 +2090,11 @@ func roll_ninjutsu_skill(hero_key: String, is_adv: bool = false) -> Dictionary:
 		pl["gold"] = int(pl["gold"]) - 50
 		study_type = 1
 
+	var tier: int = _roll_gacha_tier(get_scaled_gacha_rates(GACHA_RATES_ADV, 2) if study_type == 1 else GACHA_RATES_BASIC)
 	var pool: Array = []
 	for sk in GameData.skills.values():
 		var q: int = int(sk.get("quality", 0))
-		if int(sk.get("type", -1)) == 0 and q >= 1 and q <= 8:
-			if study_type == 1 and q < 4:
-				continue
+		if int(sk.get("type", -1)) == 0 and q == tier:
 			pool.append(int(sk["id"]))
 	if pool.is_empty():
 		for sk in GameData.skills.values():

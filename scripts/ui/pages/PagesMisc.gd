@@ -31,7 +31,15 @@ func open_upgrade(bid = null) -> void:
 	for r in GameData._read_json_array("res://data/tables/BuildingRef.json"):
 		if int(r["id"]) == id and int(r["level"]) == lv + 1: cost = Pages.rewards(r["upItem"])
 	if cost.is_empty(): need = -1
-	p.set_text(o, "titleTF", m.get("name", "")); p.set_text(o, "txtTF", m.get("desc", ""))
+	var desc_txt: String = str(m.get("desc", ""))
+	if id in [1, 2, 17]:
+		var cur_ur: float = SaveManager.get_ur_rate_pct(id, lv)
+		if need >= 0:
+			var next_ur: float = SaveManager.get_ur_rate_pct(id, lv + 1)
+			desc_txt += "\nUR Rate: %.2f%% -> %.2f%% (Lv.10: 0.60%%)" % [cur_ur, next_ur]
+		else:
+			desc_txt += "\nUR Rate: %.2f%% (MAX)" % cur_ur
+	p.set_text(o, "titleTF", m.get("name", "")); p.set_text(o, "txtTF", desc_txt)
 	p.set_text(o, "lv0", "LV.%d" % lv); p.set_text(o, "lv1", "LV.MAX" if need < 0 else "LV.%d" % (lv + 1))
 	for k in ["lv0", "lv1"]: o[k].add_theme_color_override("font_color", Color.WHITE); o[k].add_theme_constant_override("outline_size", 4); o[k].add_theme_color_override("font_outline_color", Color.BLACK)
 	var ds := str(m.get("upDesc", "Silver Bonus|Duration")).split("|")

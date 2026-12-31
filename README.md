@@ -70,6 +70,12 @@ This project rebuilds the classic **Ninja Heroes: New Era (`v2.6.4`)** client di
 - **Expanded Store & Stamina** — bulk material packs (`x50`, `x100`, `x1000` including SSS/UR gear box materials and God Refining Stone) with quantity discounts, plus unlimited `500 stamina` refills.
 - **Full Inventory & Weapon Actions** — direct `Equip`, `Enhance`, and `Sell` actions from inventory, overflow-to-mailbox handling, and scrollable reward popups.
 
+### Gacha Mechanics & Modding
+- **Authentic Tier Rates (`Catchninja.json`)** — Ninja Hut (`1`), Special Claw (`17`), and Ninjutsu School (`2`) use weighted tier probabilities (`SS 9.00%`, `SSS 2.00%`, `UR 0.60%` max), with all **220 D–UR ninjas** unlocked in the pool (`gacha = 1`).
+- **Progressive Building-Level UR Scaling** — UR rate starts at **0.06%** at **Lv.1** and scales linearly (`+0.06%`/level) up to **0.60%** at **Lv.10** independently for Ninja Hut, Special Claw, and Ninjutsu School. Live UR rates are shown directly on each building's Upgrade screen.
+- **Unchanged Systems** — Summon School (`roll_summon_skill`) and Scroll Train (`100%` exact scroll tier) stay separate, and 50-pull Guarantee UR pity always grants UR regardless of building level.
+- **Want to tweak gacha rates?** See [`docs/GACHA_MODDING.md`](docs/GACHA_MODDING.md) for the exact tables, constants (`scripts/autoload/SaveManager.gd`), pool flags (`data/tables/Role.json`), UI text (`scripts/ui/pages/PagesMisc.gd`), and modding examples.
+
 ---
 
 ## Project Structure
@@ -83,6 +89,7 @@ This project rebuilds the classic **Ninja Heroes: New Era (`v2.6.4`)** client di
 | `scripts/ui/` | Core UI (`Main`, `Village`, `HomeWorld`, `Hud`, `Pages`, `BattleScene`, `CCBLoader`, `ChibiArmature`, `EffectArmature`, `DragScroll`) |
 | `scripts/ui/pages/` | Modular game feature pages (Adventure, Area, Bag, Build, Clan, Crane, Event, Forge, Lab, Misc, Ninja, Prompt, Social, Story, Tiro, War) |
 | `data/` | Parsed `.ccbi` layouts, `tables/` JSON data, skins, atlases, and UI theme |
+| `docs/` | Modding & mechanics documentation (e.g., [`GACHA_MODDING.md`](docs/GACHA_MODDING.md)) |
 | `assets/` | UI textures, armatures, VFX sheets, backgrounds, fonts, and audio (`mp3`) |
 | `tools/` | Python helpers (`ccbi_parse.py`, `pack_battle_assets.py`, `fix_apk_manifest.py`) |
 

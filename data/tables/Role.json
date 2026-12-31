@@ -4563,7 +4563,7 @@
     "home": 3,
     "desc": "The only gentle girl in Akatsuki, Jiraiya's disciple who likes Origami and always follows Nagato and Yahiko.",
     "chakra": "3",
-    "gacha": 0
+    "gacha": 1
   },
   {
     "id": 217,
@@ -4584,7 +4584,7 @@
     "home": 1,
     "desc": "One of the man-made people made by Orochimaru, who is generally treated by Orochimaru as his own children.",
     "chakra": "5",
-    "gacha": 0
+    "gacha": 1
   },
   {
     "id": 218,
@@ -4605,7 +4605,7 @@
     "home": 3,
     "desc": "Nominal boss of the Akatsuki, Jiraiya's disciple and actually a corpse controlled by Nagato with the Rinnegan, whose Six Paths technique is strong enough to instantly kill the entire Hidden Leaf Village.",
     "chakra": "2",
-    "gacha": 0
+    "gacha": 1
   },
   {
     "id": 219,
@@ -4647,6 +4647,6 @@
     "home": 1,
     "desc": "The 2nd Hokage, steady, sophisticated, cruel and restrained. He has tough political tactics and often manages his simple elder brother. He looks like an adviser but actually a housekeeper.",
     "chakra": "5",
-    "gacha": 0
+    "gacha": 1
   }
 ]
