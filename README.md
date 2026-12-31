@@ -61,12 +61,14 @@ This project rebuilds the classic **Ninja Heroes: New Era (`v2.6.4`)** client di
 - **Always-Active Tailed Beast Invasion** — manual beast selector (no forced Obito village theme) and contribution rewards sent via Mailbox.
 - **PvP & Challenges** — Arena, 3-Round Battleground (with bot opponents), Shadow Hall, Kage Ninja Hall, and Great Ninja War.
 - **Buildings & Progression** — Ninja Hut & Special Claw (with 10x / Guarantee UR Picker), Ninjutsu School (tier-matched scrolls), Summon School slot machine, Ramen, Hot Spring, Dig minigame, Beast Altar, Forge (Enhance, Disassemble, Refine, Reinforce, Reforge), Laboratory / Soul Fusion, Costume Shop & Preview, Deploy & Combo Skills, VIP & Level Packages, Daily/Hot Events, Quests, and Mailbox.
+- **Free Gold Shop (Free Top-Up)** — claim unlimited free Gold packs and unlock VIP levels & VIP mailbox rewards completely offline with zero microtransactions.
 
 ### Quality-of-Life Improvements
 - **Instant Forge Enhance** — no 1.2s hammer animation lock when spamming Enhance or Enhance 10x.
-- **4-Mode Weapon Sorting** — sort equipment by Grade, Level, Part, or Name in both Inventory and Ninja views.
+- **Inventory Sorting** — 4-mode equipment sorting (Grade, Level, Part, Name) directly inside the Inventory/Warehouse.
+- **Ninja Sorting** — organized ninja roster sorting across Ninja & selection lists.
+- **Saved Scroll Position Across Closed States** — closing and reopening popups or menus (Choose Ninja, Soul Fusion Lab, Gold/VIP Shop, etc.) remembers and resumes your exact previous scroll position instead of resetting to the top, paired with smooth Android touch scrolling.
 - **Persistent Battle Speed** — remembers your selected battle speed across fights until toggled off.
-- **Touch-Friendly Scrolling & Scroll Memory** — smooth touch dragging across lists (Store, Lab, Special Claw UR Picker, VIP, etc.) with preserved scroll position.
 - **Expanded Store & Stamina** — bulk material packs (`x50`, `x100`, `x1000` including SSS/UR gear box materials and God Refining Stone) with quantity discounts, plus unlimited `500 stamina` refills.
 - **Full Inventory & Weapon Actions** — direct `Equip`, `Enhance`, and `Sell` actions from inventory, overflow-to-mailbox handling, and scrollable reward popups.
 
