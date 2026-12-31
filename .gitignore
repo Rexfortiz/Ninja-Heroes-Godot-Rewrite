@@ -1,0 +1,30 @@
+# Godot 4+ cache and local editor state
+.godot/
+*.translation
+
+# Build artifacts & APKs (upload APKs via GitHub Releases instead)
+build/
+*.apk
+*.aab
+*.idsig
+
+# Local export config (contains machine-specific keystore paths — use export_presets.cfg.example)
+export_presets.cfg
+
+# Personal save data & temporary verification scripts
+data/seed_slot1.json
+verify_*.gd
+verify_*.gd.uid
+_verify_*.gd
+_verify_*.gd.uid
+
+# Internal scratch/audit notes
+AUDIT_SCENE.md
+CATATAN_PERBAIKAN.md
+DAFTAR_PERBAIKAN.md
+
+# OS / temp files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
