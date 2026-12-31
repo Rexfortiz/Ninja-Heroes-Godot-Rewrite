@@ -59,7 +59,7 @@ func setup(village) -> HomeWorld:
 	)
 	var g := 0
 	for b in ordered:
-		_add_building(b, 180.0 + g * SPACING); g += 1
+		_add_building(b, 300.0 + g * SPACING); g += 1
 	_max = maxf(0.0, SPACING * (g - 1) + 360.0 - W + 250.0)
 	_heroes_layer = Node2D.new(); _world.add_child(_heroes_layer)
 	_menu = Control.new(); _menu.visible = false; _menu.mouse_filter = Control.MOUSE_FILTER_IGNORE
