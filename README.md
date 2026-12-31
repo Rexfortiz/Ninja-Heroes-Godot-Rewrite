@@ -5,6 +5,8 @@
 [![Mode](https://img.shields.io/badge/Mode-100%25%20Offline-orange)](#features)
 [![Latest Release](https://img.shields.io/github/v/release/Rexfortiz/Ninja-Heroes-Godot-Rewrite?label=APK%20Release)](https://github.com/Rexfortiz/Ninja-Heroes-Godot-Rewrite/releases/latest)
 
+**Language:** English | [Bahasa Indonesia](README.id.md)
+
 A native **Godot 4.8 (GDScript)** offline single-player preservation rewrite of **Ninja Heroes: New Era (`v2.6.4`)** for Android and Desktop. Zero backend server and zero internet permissions required.
 
 ---
@@ -70,11 +72,52 @@ This project rebuilds the classic **Ninja Heroes: New Era (`v2.6.4`)** client di
 - **Expanded Store & Stamina** — bulk material packs (`x50`, `x100`, `x1000` including SSS/UR gear box materials and God Refining Stone) with quantity discounts, plus unlimited `500 stamina` refills.
 - **Full Inventory & Weapon Actions** — direct `Equip`, `Enhance`, and `Sell` actions from inventory, overflow-to-mailbox handling, and scrollable reward popups.
 
-### Gacha Mechanics & Modding
-- **Authentic Tier Rates (`Catchninja.json`)** — Ninja Hut (`1`), Special Claw (`17`), and Ninjutsu School (`2`) use weighted tier probabilities (`SS 9.00%`, `SSS 2.00%`, `UR 0.60%` max), with all **220 D–UR ninjas** unlocked in the pool (`gacha = 1`).
-- **Progressive Building-Level UR Scaling** — UR rate starts at **0.06%** at **Lv.1** and scales linearly (`+0.06%`/level) up to **0.60%** at **Lv.10** independently for Ninja Hut, Special Claw, and Ninjutsu School. Live UR rates are shown directly on each building's Upgrade screen.
-- **Unchanged Systems** — Summon School (`roll_summon_skill`) and Scroll Train (`100%` exact scroll tier) stay separate, and 50-pull Guarantee UR pity always grants UR regardless of building level.
-- **Want to tweak gacha rates?** See [`docs/GACHA_MODDING.md`](docs/GACHA_MODDING.md) for the exact tables, constants (`scripts/autoload/SaveManager.gd`), pool flags (`data/tables/Role.json`), UI text (`scripts/ui/pages/PagesMisc.gd`), and modding examples.
+---
+
+## Gacha Mechanics & How to Customize Rates
+
+**Ninja Hut (`bid = 1`)**, **Special Claw (`bid = 17`)**, and **Ninjutsu School (`bid = 2`)** use weighted tier probabilities derived from the original APK's `Catchninja.json` high-tier distribution (`SS 9.00%`, `SSS 2.00%`, `UR 0.60%` max), with **all 220 D–UR ninjas** enabled (`gacha = 1`).
+
+- **Progressive Building-Level UR Scaling:** At **Lv.1**, the UR chance starts at **0.06%** and increases linearly by **+0.06% per building upgrade** up to **0.60%** at **Lv.10** independently for Ninja Hut, Special Claw, and Ninjutsu School. Unused UR weight `(60 - ur_w)` is automatically added to the lowest tier in that pool so total weight is always `10,000` (`100.00%`). Live rates are displayed on each building's Upgrade screen.
+- **Guarantees & Pity:** Ninja Hut 10-combo guarantees at least 1 **Class A+** ninja; **50-pull Guarantee UR pity** always grants a UR regardless of building level; Special Claw `50x` grants 5 guaranteed URs plus 45 scaled rolls.
+- **Unchanged Systems:** **Summon School** (`roll_summon_skill`) uses its own separate logic, and **Scroll Train** (`roll_scroll_skill`) always gives a **100%** match for the scroll's exact grade.
+
+### Default Drop Rate Tables (Scale: `10,000 = 100.00%`, Building Lv.10)
+
+| Mode | D (`1`) | C (`2`) | B (`3`) | A (`4`) | S (`5`) | SS (`6`) | SSS (`7`) | UR (`8`) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Basic** (Ninja Hut & Ninjutsu School) | 45.00% (`4500`) | 35.00% (`3500`) | 15.00% (`1500`) | 4.00% (`400`) | 1.00% (`100`) | — | — | — |
+| **Advanced** (Ninja Hut & Ninjutsu School) | — | — | 40.00% (`4000`) | 32.00% (`3200`) | 16.40% (`1640`) | **9.00%** (`900`) | **2.00%** (`200`) | **0.60%** (`60`) |
+| **Adv 10-Combo Guarantee A+** (slot 10 fallback) | — | — | — | 40.00% (`4000`) | 48.40% (`4840`) | **9.00%** (`900`) | **2.00%** (`200`) | **0.60%** (`60`) |
+| **Special Claw** (`Catchninja.json` exact) | — | — | — | — | **88.40%** (`8840`) | **9.00%** (`900`) | **2.00%** (`200`) | **0.60%** (`60`) |
+
+**Progressive UR Chance (`Lv.1` → `Lv.10`):**
+`Lv.1: 0.06%` · `Lv.2: 0.12%` · `Lv.3: 0.18%` · `Lv.4: 0.24%` · `Lv.5: 0.30%` · `Lv.6: 0.36%` · `Lv.7: 0.42%` · `Lv.8: 0.48%` · `Lv.9: 0.54%` · `Lv.10: 0.60%`
+
+### Files & Constants to Edit for Rate Modding
+
+| File | Symbol / Field | What It Controls |
+|---|---|---|
+| [`scripts/autoload/SaveManager.gd`](scripts/autoload/SaveManager.gd) | `GACHA_RATES_BASIC` | Basic Capture (Ninja Hut) & Basic Train (Ninjutsu School) weights |
+| [`scripts/autoload/SaveManager.gd`](scripts/autoload/SaveManager.gd) | `GACHA_RATES_ADV` | Advanced Capture / 10-combo (Ninja Hut) & Advanced Train (Ninjutsu School) weights |
+| [`scripts/autoload/SaveManager.gd`](scripts/autoload/SaveManager.gd) | `GACHA_RATES_ADV_GUARANTEE_A` | Fallback weights for the guaranteed A+ slot in Ninja Hut 10-combo |
+| [`scripts/autoload/SaveManager.gd`](scripts/autoload/SaveManager.gd) | `GACHA_RATES_SPECIAL` | Special Claw Crane (`1x`, `10x`, and 45 non-guaranteed rolls of `50x`) |
+| [`scripts/autoload/SaveManager.gd`](scripts/autoload/SaveManager.gd) | `GACHA_UR_WEIGHT_BY_LV` | Array of 10 UR weights for Building Lv.1–Lv.10 (`[6, 12, ..., 60]`) |
+| [`scripts/autoload/SaveManager.gd`](scripts/autoload/SaveManager.gd) | `get_scaled_gacha_rates()`, `raffle()`, `roll_ninjutsu_skill()` | Core scaling & roll logic (including `kind == 50` pity and `kind == 5` 50x pull) |
+| [`scripts/autoload/SaveManager.gd`](scripts/autoload/SaveManager.gd) | `roll_summon_skill()` | Separate Summon School rates (untouched by Ninja Hut scaling) |
+| [`data/tables/Role.json`](data/tables/Role.json) | `"gacha"`, `"quality"` | Enable (`1`) or exclude (`0`) any ninja from gacha; set rarity (`1=D`..`8=UR`) |
+| [`data/tables/Skill.json`](data/tables/Skill.json) | `"type"`, `"quality"` | Skill category (`0` = Ninjutsu, `1` = Summon) and rarity (`1=D`..`8=UR`) |
+| [`scripts/ui/pages/PagesMisc.gd`](scripts/ui/pages/PagesMisc.gd) | `open_upgrade()` | Displays `UR Rate: X.XX% -> Y.YY% (Lv.10: 0.60%)` for buildings `1`, `2`, `17` |
+
+**Quick Example — Flat 5.00% UR at all building levels** (in `scripts/autoload/SaveManager.gd`):
+```gdscript
+const GACHA_RATES_ADV := {3: 3800, 4: 3000, 5: 1600, 6: 900, 7: 200, 8: 500}
+const GACHA_RATES_SPECIAL := {5: 8400, 6: 900, 7: 200, 8: 500}
+const GACHA_UR_WEIGHT_BY_LV := [500, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+```
+*(Keep each dictionary summing to `10000` and update the `(Lv.10: 0.60%%)` display string in `scripts/ui/pages/PagesMisc.gd` if you change the cap.)*
+
+More examples and full tables are also available in [`docs/GACHA_MODDING.md`](docs/GACHA_MODDING.md).
 
 ---
 
@@ -90,6 +133,7 @@ This project rebuilds the classic **Ninja Heroes: New Era (`v2.6.4`)** client di
 | `scripts/ui/pages/` | Modular game feature pages (Adventure, Area, Bag, Build, Clan, Crane, Event, Forge, Lab, Misc, Ninja, Prompt, Social, Story, Tiro, War) |
 | `data/` | Parsed `.ccbi` layouts, `tables/` JSON data, skins, atlases, and UI theme |
 | `docs/` | Modding & mechanics documentation (e.g., [`GACHA_MODDING.md`](docs/GACHA_MODDING.md)) |
+| `README.id.md` | Indonesian documentation |
 | `assets/` | UI textures, armatures, VFX sheets, backgrounds, fonts, and audio (`mp3`) |
 | `tools/` | Python helpers (`ccbi_parse.py`, `pack_battle_assets.py`, `fix_apk_manifest.py`) |
 
