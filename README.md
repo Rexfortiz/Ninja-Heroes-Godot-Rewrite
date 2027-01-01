@@ -1,7 +1,7 @@
 # Ninja Heroes: New Era — Godot 4.8 Offline Rewrite
 
 [![Godot 4.8](https://img.shields.io/badge/Godot-4.8-478CBF?logo=godotengine&logoColor=white)](https://godotengine.org/)
-[![Platform](https://img.shields.io/badge/Platform-Android%20(arm64--v8a)%20%7C%20Desktop-3DDC84?logo=android&logoColor=white)](#download-apk-releases)
+[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS%20%7C%20Desktop-3DDC84?logo=android&logoColor=white)](#download-apk-releases)
 [![Mode](https://img.shields.io/badge/Mode-100%25%20Offline-orange)](#fitur)
 [![Latest Release](https://img.shields.io/github/v/release/Rexfortiz/Ninja-Heroes-Godot-Rewrite?label=APK%20Release)](https://github.com/Rexfortiz/Ninja-Heroes-Godot-Rewrite/releases/latest)
 
@@ -31,10 +31,32 @@ Versi rebuild **Godot 4.8 (GDScript)** single-player **100% offline** untuk pres
 3. Instal lalu buka **Ninja Heroes Offline**.
 4. Pilih salah satu dari 4 slot server save lokal (atau impor save data lama lewat fitur save tools di layar login).
 
-### iOS / iPhone (`.ipa` Sideload)
-- Build **`.ipa` unsigned** otomatis dibuat lewat GitHub Actions (`macos-latest` — lihat [`.github/workflows/build-ios.yml`](.github/workflows/build-ios.yml)) dan dilampirkan pada halaman [Releases](https://github.com/Rexfortiz/Ninja-Heroes-Godot-Rewrite/releases).
-- Instal di iPhone menggunakan **AltStore**, **SideStore**, **Sideloadly**, atau **TrollStore**.
-- Folder save lokal dapat diakses langsung lewat aplikasi **Files** di iOS untuk backup atau memindahkan slot save (`saves/slot_1.json`–`slot_4.json`).
+### Cara Instal di iOS / iPhone (`.ipa` Sideload)
+Build **`.ipa` unsigned** otomatis dibuat lewat GitHub Actions (`macos-latest` — lihat [`.github/workflows/build-ios.yml`](.github/workflows/build-ios.yml)) dan dilampirkan pada halaman [Releases](https://github.com/Rexfortiz/Ninja-Heroes-Godot-Rewrite/releases) (`iOS 14.0+`, `arm64`).
+
+> **Catatan:** Karena tidak lewat App Store, pengguna Apple ID gratis perlu **refresh aplikasi setiap 7 hari** (kecuali memakai **SideStore** yang bisa auto-refresh di HP, **TrollStore**, atau akun Apple Developer berbayar).
+
+#### Opsi A — Sideloadly (Windows / Mac, paling mudah)
+1. Download file `NinjaHeroesOffline-*-unsigned.ipa` dari [Latest Release](https://github.com/Rexfortiz/Ninja-Heroes-Godot-Rewrite/releases/latest).
+2. Instal & buka **Sideloadly** di PC/Mac, lalu sambungkan iPhone dengan kabel USB *(di Windows pastikan iTunes & iCloud dari situs resmi Apple, bukan Microsoft Store, sudah terinstal)*.
+3. Seret file `.ipa` ke Sideloadly, masukkan **Apple ID** kamu (aman untuk signing lokal; bisa juga pakai Apple ID cadangan), lalu klik **Start**.
+4. Setelah selesai terinstal di iPhone:
+   - Buka **Settings → General → VPN & Device Management**, pilih email Apple ID kamu, lalu ketuk **Trust**.
+   - **Khusus iOS 16+:** buka **Settings → Privacy & Security → Developer Mode**, aktifkan lalu restart iPhone saat diminta.
+5. Buka **Ninja Heroes Offline** dan pilih salah satu slot save lokal. *(Aktifkan opsi Wi-Fi refresh di Sideloadly agar otomatis diperpanjang setiap 7 hari saat satu jaringan.)*
+
+#### Opsi B — AltStore / SideStore
+1. Download file `NinjaHeroesOffline-*-unsigned.ipa` langsung di Safari iPhone.
+2. Buka aplikasi **AltStore** atau **SideStore** → tab **My Apps** → ketuk ikon **`+`** di pojok kiri atas.
+3. Pilih file `.ipa` yang baru diunduh dan tunggu proses instalasi selesai.
+4. *(Keunggulan **SideStore**: bisa refresh sertifikat 7 hari langsung di iPhone via Wi-Fi tanpa perlu menyalakan PC.)*
+
+#### Opsi C — TrollStore (Khusus iOS yang mendukung)
+1. Download file `NinjaHeroesOffline-*-unsigned.ipa` di iPhone.
+2. Bagikan/buka file `.ipa` dengan **TrollStore** → **Install** *(permanen, tanpa batas refresh 7 hari)*.
+
+#### Backup & Pindahkan Save Data di iPhone
+Buka aplikasi **Files → On My iPhone → Ninja Heroes Offline** — seluruh file save lokal tersimpan di folder `saves/` (`slot_1.json` sampai `slot_4.json`) dan bisa langsung di-backup atau dipindahkan antar perangkat.
 
 ---
 
@@ -201,10 +223,32 @@ A native **Godot 4.8 (GDScript)** offline single-player preservation rewrite of 
 3. Install and launch **Ninja Heroes Offline**.
 4. Choose one of the 4 local save slots (or import an existing save via the built-in save tools on the login screen).
 
-#### iOS / iPhone (`.ipa` Sideload)
-- Unsigned **`.ipa`** builds are generated automatically via GitHub Actions (`macos-latest` — see [`.github/workflows/build-ios.yml`](.github/workflows/build-ios.yml)) and attached to [Releases](https://github.com/Rexfortiz/Ninja-Heroes-Godot-Rewrite/releases).
-- Install on iPhone using **AltStore**, **SideStore**, **Sideloadly**, or **TrollStore**.
-- Local save files are exposed in the iOS **Files** app for easy backup/transfer (`saves/slot_1.json`–`slot_4.json`).
+#### iOS / iPhone Installation (`.ipa` Sideload)
+Unsigned **`.ipa`** builds are generated automatically via GitHub Actions (`macos-latest` — see [`.github/workflows/build-ios.yml`](.github/workflows/build-ios.yml)) and attached to [Releases](https://github.com/Rexfortiz/Ninja-Heroes-Godot-Rewrite/releases) (`iOS 14.0+`, `arm64`).
+
+> **Note:** Because this app is distributed outside the App Store, free Apple IDs require **refreshing the app every 7 days** (unless you use **SideStore** for on-device refresh, **TrollStore**, or a paid Apple Developer account).
+
+##### Option A — Sideloadly (Windows / Mac, easiest)
+1. Download `NinjaHeroesOffline-*-unsigned.ipa` from the [Latest Release](https://github.com/Rexfortiz/Ninja-Heroes-Godot-Rewrite/releases/latest).
+2. Install & open **Sideloadly** on your PC/Mac and connect your iPhone via USB *(on Windows, install the web versions of iTunes & iCloud from Apple, not the Microsoft Store versions)*.
+3. Drag the `.ipa` into Sideloadly, enter your **Apple ID** (used locally for signing; a burner Apple ID also works), and click **Start**.
+4. Once installed on your iPhone:
+   - Go to **Settings → General → VPN & Device Management**, tap your Apple ID email, and tap **Trust**.
+   - **iOS 16+ only:** go to **Settings → Privacy & Security → Developer Mode**, turn it on, and restart your iPhone when prompted.
+5. Launch **Ninja Heroes Offline** and select a local save slot. *(You can enable Sideloadly Wi-Fi auto-refresh to renew automatically every 7 days on the same network.)*
+
+##### Option B — AltStore / SideStore
+1. Download `NinjaHeroesOffline-*-unsigned.ipa` directly in Safari on your iPhone.
+2. Open **AltStore** or **SideStore** → **My Apps** → tap **`+`** in the top-left corner.
+3. Select the downloaded `.ipa` and wait for installation to finish.
+4. *(Tip: **SideStore** lets you refresh the 7-day certificate directly on your iPhone over Wi-Fi without needing a PC.)*
+
+##### Option C — TrollStore (Supported iOS versions only)
+1. Download `NinjaHeroesOffline-*-unsigned.ipa` on your iPhone.
+2. Share/open the `.ipa` with **TrollStore** → **Install** *(permanent installation, no 7-day refresh required)*.
+
+##### Backing Up Save Data on iPhone
+Open the **Files** app → **On My iPhone** → **Ninja Heroes Offline** — your local save slots live in `saves/` (`slot_1.json`–`slot_4.json`) for easy backup or transfer.
 
 ### Overview
 
