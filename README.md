@@ -31,6 +31,11 @@ Versi rebuild **Godot 4.8 (GDScript)** single-player **100% offline** untuk pres
 3. Instal lalu buka **Ninja Heroes Offline**.
 4. Pilih salah satu dari 4 slot server save lokal (atau impor save data lama lewat fitur save tools di layar login).
 
+### iOS / iPhone (`.ipa` Sideload)
+- Build **`.ipa` unsigned** otomatis dibuat lewat GitHub Actions (`macos-latest` — lihat [`.github/workflows/build-ios.yml`](.github/workflows/build-ios.yml)) dan dilampirkan pada halaman [Releases](https://github.com/Rexfortiz/Ninja-Heroes-Godot-Rewrite/releases).
+- Instal di iPhone menggunakan **AltStore**, **SideStore**, **Sideloadly**, atau **TrollStore**.
+- Folder save lokal dapat diakses langsung lewat aplikasi **Files** di iOS untuk backup atau memindahkan slot save (`saves/slot_1.json`–`slot_4.json`).
+
 ---
 
 ## Gambaran Umum
@@ -195,6 +200,11 @@ A native **Godot 4.8 (GDScript)** offline single-player preservation rewrite of 
 2. Enable **Install from unknown sources** for your file manager or browser when prompted.
 3. Install and launch **Ninja Heroes Offline**.
 4. Choose one of the 4 local save slots (or import an existing save via the built-in save tools on the login screen).
+
+#### iOS / iPhone (`.ipa` Sideload)
+- Unsigned **`.ipa`** builds are generated automatically via GitHub Actions (`macos-latest` — see [`.github/workflows/build-ios.yml`](.github/workflows/build-ios.yml)) and attached to [Releases](https://github.com/Rexfortiz/Ninja-Heroes-Godot-Rewrite/releases).
+- Install on iPhone using **AltStore**, **SideStore**, **Sideloadly**, or **TrollStore**.
+- Local save files are exposed in the iOS **Files** app for easy backup/transfer (`saves/slot_1.json`–`slot_4.json`).
 
 ### Overview
 

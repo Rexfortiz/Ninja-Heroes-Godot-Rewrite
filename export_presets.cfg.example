@@ -8,7 +8,7 @@ dedicated_server=false
 custom_features=""
 export_filter="all_resources"
 include_filter="*.json, *.tres, *.ttf, *.otf"
-exclude_filter="data/seed_slot1.json, tools/*, *.md, verify_*"
+exclude_filter="data/seed_slot1.json, tools/*, *.md, verify_*, .github/*, docs/*"
 export_path="build/NinjaHeroesOffline.apk"
 patches=PackedStringArray()
 encryption_include_filters=""
@@ -62,3 +62,56 @@ keystore/release_password=""
 permissions/custom_permissions=PackedStringArray()
 permissions/internet=false
 permissions/access_network_state=false
+
+[preset.1]
+
+name="iOS"
+platform="iOS"
+runnable=true
+advanced_options=false
+dedicated_server=false
+custom_features=""
+export_filter="all_resources"
+include_filter="*.json, *.tres, *.ttf, *.otf"
+exclude_filter="data/seed_slot1.json, tools/*, *.md, verify_*, .github/*, docs/*"
+export_path="build/ios/NinjaHeroesOffline.ipa"
+patches=PackedStringArray()
+encryption_include_filters=""
+encryption_exclude_filters=""
+seed=0
+encrypt_pck=false
+encrypt_directory=false
+script_export_mode=2
+
+[preset.1.options]
+
+application/app_store_team_id="ABCDE12XYZ"
+application/provisioning_profile_uuid_debug=""
+application/code_sign_identity_debug=""
+application/export_method_debug=1
+application/provisioning_profile_uuid_release=""
+application/code_sign_identity_release=""
+application/export_method_release=1
+application/targeted_device_family=2
+application/bundle_identifier="com.ninjaheroes.offline"
+application/signature=""
+application/short_version="2.6.4-v1.3"
+application/version="3"
+application/copyright=""
+application/min_ios_version="14.0"
+application/export_project_only=true
+application/additional_plist_content=""
+architectures/arm64=true
+capabilities/access_wifi=false
+capabilities/push_notifications=false
+capabilities/performance_gaming_tier=false
+capabilities/performance_a12=false
+user_data/accessible_from_files_app=true
+user_data/accessible_from_itunes_sharing=true
+icons/app_store_1024x1024="res://assets/app_icon_1024.png"
+storyboard/use_launch_screen_storyboard=true
+storyboard/image_scale_mode=0
+storyboard/custom_image@2x=""
+storyboard/custom_image@3x=""
+storyboard/use_custom_bg_color=true
+storyboard/custom_bg_color=Color(0, 0, 0, 1)
