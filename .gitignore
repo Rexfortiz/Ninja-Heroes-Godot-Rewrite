@@ -4,6 +4,7 @@
 
 # Build artifacts & APKs (upload APKs via GitHub Releases instead)
 build/
+dist/
 *.apk
 *.aab
 *.idsig

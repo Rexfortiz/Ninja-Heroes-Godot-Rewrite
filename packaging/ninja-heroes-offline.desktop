@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Ninja Heroes Offline
+Comment=Ninja Heroes: New Era offline single-player (Godot 4.8)
+Exec=/usr/bin/ninja-heroes-offline
+Icon=ninja-heroes-offline
+Terminal=false
+Categories=Game;RolePlaying;
+StartupWMClass=Ninja Heroes New Era (Offline)

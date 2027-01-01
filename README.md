@@ -145,6 +145,14 @@ Contoh tambahan dan tabel lengkap juga tersedia di [`docs/GACHA_MODDING.md`](doc
 2. Buka `project.godot` di Godot Editor.
 3. Tekan **Play** (`F5`).
 
+### Linux Native (x86_64)
+Game ini bisa diexport dan dimainkan native di Linux (tanpa Wine/emulator):
+preset **Linux** ada di `export_presets.cfg.example`, build dengan
+`tools/build_linux.sh`, lalu kemas jadi tar.gz portabel + paket
+`.pkg.tar.zst` (Arch) / `.deb` / `.rpm` dengan `tools/package_linux.py`.
+Panduan lengkap (build, install, lokasi save, dependensi):
+[`docs/LINUX.md`](docs/LINUX.md).
+
 ### Pipeline Build APK Android
 1. Salin `export_presets.cfg.example` menjadi `export_presets.cfg` lalu isi path & kredensial keystore Android kamu.
 2. Export APK mentah dari Godot 4.8:
@@ -299,6 +307,14 @@ More examples and full tables are also available in [`docs/GACHA_MODDING.md`](do
 1. Install **Godot 4.8**.
 2. Open `project.godot` in the Godot Editor.
 3. Press **Play** (`F5`).
+
+#### Native Linux (x86_64)
+The game exports and plays natively on Linux (no Wine/emulator): the
+**Linux** preset lives in `export_presets.cfg.example`, build with
+`tools/build_linux.sh`, then package a portable tar.gz plus
+`.pkg.tar.zst` (Arch) / `.deb` / `.rpm` packages with
+`tools/package_linux.py`. Full guide (build, install, save location,
+dependencies): [`docs/LINUX.md`](docs/LINUX.md).
 
 #### Android APK Release Pipeline
 1. Copy `export_presets.cfg.example` to `export_presets.cfg` and configure your Android keystore paths & credentials.
